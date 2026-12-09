@@ -1,21 +1,31 @@
 {
   "name": "memex-cloud",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "description": "Memex as a remote MCP server on Cloudflare: a searchable mirror of your vault plus an inbox for memos written by remote agents.",
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "cf dev --mode local",
     "setup": "node scripts/setup-vectorize.mjs",
-    "deploy": "node scripts/setup-vectorize.mjs && wrangler deploy && wrangler d1 migrations apply DB --remote",
-    "typecheck": "wrangler types && tsc --noEmit",
+    "deploy": "npm run setup && cf deploy && npm run migrate",
+    "typecheck": "cf workers types && tsc --noEmit",
     "test": "vitest run",
-    "cf-typegen": "wrangler types"
+    "cf-typegen": "cf workers types",
+    "build": "cf build",
+    "migrate": "node scripts/migrate-db.mjs"
   },
   "cloudflare": {
     "label": "Memex",
-    "products": ["Workers", "D1", "Vectorize", "KV"],
-    "categories": ["ai", "storage"],
+    "products": [
+      "Workers",
+      "D1",
+      "Vectorize",
+      "KV"
+    ],
+    "categories": [
+      "ai",
+      "storage"
+    ],
     "bindings": {
       "OWNER_PASSWORD": {
         "description": "The password you type when an MCP client (claude.ai, Claude Code, ...) asks you to sign in. Use a long random string and keep it in a password manager."
@@ -29,9 +39,15 @@
       "GEMINI_API_KEY": {
         "description": "Optional, and not asked for by the Deploy button. Add it afterwards under Settings > Variables and Secrets to turn on semantic search (it embeds queries with the model your vectors came from). Without it, search is keyword-only."
       },
-      "DB": { "description": "Documents, chunks, observations and the inbox (D1, with FTS5 keyword search)." },
-      "VECTORIZE": { "description": "Chunk and observation vectors for semantic search. When asked, enter **Dimensions: 768** and **Metric: cosine** (they must match the vectors `memex cloud push` sends)." },
-      "OAUTH_KV": { "description": "OAuth clients, grants and tokens." }
+      "DB": {
+        "description": "Documents, chunks, observations and the inbox (D1, with FTS5 keyword search)."
+      },
+      "VECTORIZE": {
+        "description": "Chunk and observation vectors for semantic search. When asked, enter **Dimensions: 768** and **Metric: cosine** (they must match the vectors `memex cloud push` sends)."
+      },
+      "OAUTH_KV": {
+        "description": "OAuth clients, grants and tokens."
+      }
     }
   },
   "dependencies": {
@@ -41,8 +57,11 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@types/node": "^22.20.7",
+    "cf": "^1.0.0",
+    "jsonc-parser": "3.3.1",
     "typescript": "7.0.2",
     "vitest": "5.0.5",
-    "wrangler": "4.154.0"
+    "wrangler": "4.172.1"
   }
 }

@@ -35,7 +35,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - run: npx wrangler deploy --dry-run --outdir /tmp/memex-cloud-bundle
+      - run: npx cf deploy --dry-run
   audit:
     runs-on: ubuntu-latest
     steps:

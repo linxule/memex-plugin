@@ -66,7 +66,7 @@ Select the **Deploy to Cloudflare** button above. Cloudflare copies this folder 
 
 | Field | What to put |
 |-------|-------------|
-| Vectorize **Dimensions** and **Metric** | Enter `768` and `cosine`. These must match the vectors that `memex cloud push` sends. The form cannot pre-fill them. If you entered something else, the deploy recreates the index while it is still empty. |
+| Vectorize **Dimensions** and **Metric** | Enter `768` and `cosine`. These must match the vectors that `memex cloud push` sends. The form cannot pre-fill them. If you entered something else, deployment stops without changing the index. Select the matching index before deploying. |
 | `OWNER_PASSWORD` | The password you type when a client asks you to sign in. Use 16 or more random characters. |
 | `SYNC_TOKEN` | Bearer token for the CLI. Generate a token with `openssl rand -hex 32`. |
 | `CONSENT_SECRET` | Signs the "remember this app" cookies. Generate a secret with `openssl rand -hex 32`. |
@@ -92,12 +92,12 @@ Run these commands in a checkout of this repo:
 ```bash
 cd cloud
 npm install
-npx wrangler login
+npx cf auth login
 npx wrangler secret put OWNER_PASSWORD   # and SYNC_TOKEN, CONSENT_SECRET, GEMINI_API_KEY
 npm run deploy    # creates the Vectorize index + metadata indexes, deploys, applies D1 migrations
 ```
 
-Set `VECTOR_DIMENSIONS` in `wrangler.jsonc` to match the vectors your local index stores. Use 768 if you set `embeddings.index_dimensions: 768`, which is the recommended setting. Otherwise, set it to 1536 or less.
+The Cloudflare CLI reads your installation’s names, resource IDs, and variables from the Deploy button’s `wrangler.jsonc`. Keep that file when updating an existing copy. Set `VECTOR_DIMENSIONS` in `wrangler.jsonc` to match the vectors your local index stores. Use 768 if you set `embeddings.index_dimensions: 768`, which is the recommended setting. Otherwise, set it to 1536 or less.
 
 Vectorize's maximum is 1536. You must therefore truncate an untruncated 3072d index locally first, with `memex index migrate-vec`. This command does not re-embed anything.
 
@@ -237,7 +237,7 @@ Run these commands to work on the server locally:
 ```bash
 npm install
 cp .dev.vars.example .dev.vars        # fill in
-npx wrangler d1 migrations apply DB --local
+npm run migrate -- --local
 npm run dev                           # http://localhost:8787 (Vectorize is remote-only; keyword search works locally)
 npm run typecheck && npm test
 ```

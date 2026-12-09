@@ -2,7 +2,7 @@ import type { OAuthHelpers } from "@cloudflare/workers-oauth-provider";
 
 // Secrets (set by the Deploy button prompt, `wrangler secret put`, or .dev.vars)
 // and the helper the OAuth provider injects. Bindings and vars come from
-// `wrangler types` (worker-configuration.d.ts).
+// `cf workers types` (.cloudflare/types/index.d.ts).
 interface MemexSecrets {
   OWNER_PASSWORD: string;
   SYNC_TOKEN: string;

@@ -4,6 +4,10 @@ All notable changes to the memex plugin. Dates in YYYY-MM-DD.
 
 ## [Unreleased]
 
+Server release `cloud-v0.2.3` (2026-12-09). Optional tooling update: the
+Cloudflare CLI builds and deploys the same Worker. Existing copies retain
+their installation-specific resource IDs and migration history. No schema change.
+
 Server release `cloud-v0.2.2` (2026-11-07). Server update: recommended.
 
 ### Changed
