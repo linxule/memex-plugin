@@ -166,7 +166,7 @@ def server_notes(health: dict) -> tuple[list[str], bool]:
     if health.get("schema_ok") is False:
         notes.append(
             f"The server's database is behind its code (last migration: {health.get('schema')}). "
-            "Redeploy, or run its D1 migration script in your deployment repo."
+            "Redeploy, or run the D1 migrations apply step in your deployment repo (`npm run migrate` on cloud-v0.2.3 or later)."
         )
     return notes, usable
 
