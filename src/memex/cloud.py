@@ -47,7 +47,7 @@ TIMEOUT = 120
 # gets an "update available" note. MIN_SERVER_VERSION is the oldest that still
 # works with this CLI: push/pull refuse below it. Raise MIN only when a release
 # note says "Server update: required".
-CLOUD_SERVER_VERSION = "0.2.2"
+CLOUD_SERVER_VERSION = "0.2.3"
 MIN_SERVER_VERSION = "0.2.0"  # the first released server (cloud-v0.2.0)
 UPDATE_URL = "https://github.com/linxule/memex-plugin/tree/main/cloud#updating"
 
@@ -166,7 +166,7 @@ def server_notes(health: dict) -> tuple[list[str], bool]:
     if health.get("schema_ok") is False:
         notes.append(
             f"The server's database is behind its code (last migration: {health.get('schema')}). "
-            "Redeploy, or run `npx wrangler d1 migrations apply DB --remote` in your deployment repo."
+            "Redeploy, or run its D1 migration script in your deployment repo."
         )
     return notes, usable
 
