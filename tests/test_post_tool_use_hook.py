@@ -69,7 +69,9 @@ class TestGatedPaths:
         am_dir = tmp_path / "projects" / "myproj" / "auto-memory"
         am_dir.mkdir(parents=True)
         am = am_dir / "session.md"
-        am.write_text("Found AIzaSyD1234567890abcdefghijklmnopqrstuv in env")
+        # Synthetic scrub input, built like _google_api_fixture in test_scrub.py.
+        dummy = "AI" + "za" + "A" * 35
+        am.write_text(f"Found {dummy} in env")
 
         code = run_hook(hook_module, {
             "tool_name": "Edit",
