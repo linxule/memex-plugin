@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { URL } from "node:url";
 import { parse, type ParseError } from "jsonc-parser";
 
 // Deploy-to-Cloudflare writes the actual resource IDs into this file in each copy.
