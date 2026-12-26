@@ -51,17 +51,17 @@
     }
   },
   "dependencies": {
-    "@cloudflare/workers-oauth-provider": "1.2.3",
+    "@cloudflare/workers-oauth-provider": "1.5.0",
     "@modelcontextprotocol/server": "2.6.0",
     "agents": "0.38.1",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
-    "cf": "^1.0.0",
+    "cf": "^1.4.0",
     "jsonc-parser": "3.3.1",
-    "typescript": "7.0.2",
-    "vitest": "5.0.5",
-    "wrangler": "4.172.1"
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
   }
 }
