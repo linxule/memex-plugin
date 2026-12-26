@@ -18,3 +18,11 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /cloud
+    schedule:
+      interval: weekly
+    groups:
+      cloud-dependencies:
+        patterns: ["*"]
+        update-types: [minor, patch]
